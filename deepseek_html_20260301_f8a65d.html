@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVV Contracting | Professional Concrete & Carpentry BC</title>
+    <!-- Google Fonts + Inter (clean modern) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) for subtle icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --gold: #c5a059;
+            --gold-light: #dbb87c;
+            --dark: #1a1a1a;
+            --dark-soft: #2c2c2c;
+            --white: #ffffff;
+            --gray-bg: #f5f7fa;
+            --text-dark: #222;
+            --text-light: #5a5a5a;
+            --border-light: #eaeef2;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+        /* navbar with logo + company name */
+        .navbar {
+            background: var(--dark);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 3px solid var(--gold);
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .logo-img {
+            max-height: 70px;
+            width: auto;
+            display: block;
+        }
+        .company-name {
+            color: var(--white);
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border-left: 3px solid var(--gold);
+            padding-left: 1.5rem;
+            line-height: 1.2;
+        }
+        .company-name span {
+            color: var(--gold);
+            display: block;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+        .contact-tag {
+            color: var(--white);
+            font-weight: 500;
+            font-size: 1rem;
+            background: rgba(197, 160, 89, 0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+        .contact-tag i {
+            color: var(--gold);
+            margin-right: 8px;
+        }
+        .contact-tag a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+            letter-spacing: 0.3px;
+        }
+        .contact-tag a:hover {
+            color: var(--gold);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(100deg, rgba(10, 10, 10, 0.9) 20%, rgba(20, 20, 20, 0.7) 80%), 
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            padding: 5rem 2rem;
+            color: white;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 1000px;
+            margin: 0 auto 1.2rem;
+        }
+        .hero .gold-accent {
+            color: var(--gold);
+            border-bottom: 3px solid var(--gold);
+            display: inline-block;
+            padding-bottom: 0.2rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 850px;
+            margin: 1.8rem auto 2.2rem;
+            color: #e0e0e0;
+            font-weight: 400;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+            font-weight: 700;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            display: inline-block;
+            border: 2px solid transparent;
+            transition: 0.25s;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 18px rgba(197, 160, 89, 0.25);
+        }
+        .btn-primary i {
+            margin-right: 8px;
+        }
+        .btn-primary:hover {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+
+        /* flexibility banner */
+        .flex-banner {
+            background: var(--gold);
+            color: var(--dark);
+            text-align: center;
+            padding: 1.2rem 1.5rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.3px;
+            border-bottom: 2px solid #a88646;
+        }
+        .flex-banner span {
+            background: var(--dark);
+            color: var(--gold);
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            margin-left: 15px;
+            display: inline-block;
+        }
+        @media (max-width: 650px) {
+            .flex-banner { font-size: 1.1rem; }
+            .flex-banner span { display: block; margin: 10px 0 0; width: fit-content; margin-left: auto; margin-right: auto; }
+        }
+
+        /* services section */
+        .services-section {
+            padding: 4.5rem 2rem;
+            background: var(--gray-bg);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .section-subhead {
+            text-align: center;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.15rem;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 2.2rem 1.8rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 2px 8px 0 rgba(0,0,0,0.02);
+            border-left: 6px solid var(--gold);
+            transition: transform 0.2s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-icon {
+            font-size: 2.4rem;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+        .service-card h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        .service-card p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* detailed description */
+        .full-description {
+            background: var(--white);
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+        .desc-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .desc-block {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+        .desc-block i {
+            font-size: 2.2rem;
+            color: var(--gold);
+            background: #f8f3ea;
+            padding: 1rem;
+            border-radius: 60%;
+        }
+        .desc-text h4 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+        .desc-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 900px;
+        }
+        .desc-text .highlight {
+            background: #faf4e9;
+            padding: 0.2rem 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            border-radius: 4px;
+        }
+        @media (max-width: 700px) {
+            .desc-block { flex-direction: column; align-items: center; text-align: center; }
+        }
+
+        /* contact section */
+        .contact-section {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        .contact-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .gold-text {
+            color: var(--gold);
+        }
+        .contact-details {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 1.5rem 0 0.5rem;
+        }
+        .contact-details i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+        .contact-email {
+            font-size: 1.4rem;
+            margin: 1rem 0 2rem;
+            border-bottom: 2px dashed var(--gold);
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 1rem 3.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.25s;
+        }
+        .btn-secondary i {
+            margin-right: 8px;
+        }
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* footer */
+        .footer {
+            background: #111;
+            color: #999;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            border-top: 2px solid var(--gold);
+        }
+
+        /* responsive for navbar */
+        @media (max-width: 850px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .logo-container {
+                width: 100%;
+                justify-content: center;
+            }
+            .company-name {
+                font-size: 1.8rem;
+            }
+        }
+        @media (max-width: 500px) {
+            .company-name {
+                font-size: 1.4rem;
+                padding-left: 0.8rem;
+            }
+            .logo-img {
+                max-height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- navbar con logo y nombre grande de la empresa -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="logo.jpg" alt="VVV Contracting logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="company-name">
+                VVV CONTRACTING
+                <span>CONCRETE & CARPENTRY</span>
+            </div>
+        </div>
+        <div class="contact-tag">
+            <i class="fas fa-phone-alt"></i> BC experts <a href="tel:+16041234567">(604) 123-4567</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>
+            <span class="gold-accent">Reliable work.</span> Skilled crews. Quality.
+        </h1>
+        <p><strong>VVV Contracting</strong> provides residential and commercial concrete services across BC — foundations, slabs, curbs, walls, custom finishes & carpentry. Durable results, on time, built to last.</p>
+        <a href="#contact-main" class="btn-primary"><i class="fas fa-calculator"></i> GET A QUOTE</a>
+    </section>
+
+    <!-- FLEXIBILITY highlight -->
+    <div class="flex-banner">
+        <i class="fas fa-handshake" style="margin-right: 12px;"></i> Flexible hiring: by project, time & material, hourly, or crew-based 
+        <span>you choose</span>
+    </div>
+
+    <!-- services cards -->
+    <section class="services-section">
+        <h2 class="section-title">Core expertise</h2>
+        <div class="section-subhead">Concrete + carpentry under one roof — precision and BC standards</div>
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-trowel"></i></div>
+                <h3>Concrete experts</h3>
+                <p>Formwork, rebar, pouring, finishing. Foundations, slabs, curbs, retaining walls, commercial-grade flatwork.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+                <h3>Carpentry & finishing</h3>
+                <p>Specialized carpentry for concrete projects, custom form building, and all types of professional concrete finishing.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+                <h3>Built to last</h3>
+                <p>Experienced teams ensure durability and reliability. Every project meets BC structural and seismic standards.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- detailed block -->
+    <section class="full-description">
+        <div class="desc-container">
+            <div class="desc-block">
+                <i class="fas fa-building"></i>
+                <div class="desc-text">
+                    <h4>Residential & commercial concrete</h4>
+                    <p>We deliver complete concrete solutions: <span class="highlight">foundations, slabs, curbs, walls, and custom concrete finishes</span>. From forming to rebar, pouring to polishing — our crews handle every phase with precision.</p>
+                </div>
+            </div>
+            <div class="desc-block">
+                <i class="fas fa-ruler-combined"></i>
+                <div class="desc-text">
+                    <h4>Skilled carpentry & finishing</h4>
+                    <p><strong>Carpentry for construction projects</strong> and all types of concrete finishing: stamped, smooth, broom, exposed aggregate, and architectural coatings. We perfect the surface.</p>
+                </div>
+            </div>
+            <div class="desc-block">
+                <i class="fas fa-clock"></i>
+                <div class="desc-text">
+                    <h4>Hire your way</h4>
+                    <p><span class="highlight">By project, time & material, hourly, or crew-based</span> — you decide what works best for your budget and timeline. Full transparency, no surprises.</p>
+                </div>
+            </div>
+            <div class="desc-block">
+                <i class="fas fa-medal"></i>
+                <div class="desc-text">
+                    <h4>Concrete done right</h4>
+                    <p><strong>Reliable work. Skilled crews. Quality.</strong> Our experienced team ensures durable results you can trust — on time and built to last, across British Columbia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT section -->
+    <section id="contact-main" class="contact-section">
+        <h2>Ready to start? <span class="gold-text">Concrete done right.</span></h2>
+        <p style="font-size: 1.3rem; margin-top: 1rem; opacity: 0.9;">Call, text, or email — we’ll get back to you within hours.</p>
+        
+        <div class="contact-details">
+            <i class="fas fa-phone-alt"></i> <a href="tel:+16041234567" style="color:white; text-decoration: none;">(604) 123-4567</a>
+        </div>
+        <div class="contact-email">
+            <i class="fas fa-envelope"></i> info@vvvcontracting.ca
+        </div>
+
+        <a href="mailto:info@vvvcontracting.ca?subject=Quote%20request%20-%20VVV%20Contracting" class="btn-secondary"><i class="fas fa-paper-plane"></i> SEND US AN EMAIL</a>
+        <p style="margin-top: 2.5rem; font-size: 0.95rem; color: #aaa;">Serving all BC • fully insured • references available</p>
+    </section>
+
+    <!-- footer -->
+    <footer class="footer">
+        © 2026 VVV Contracting — British Columbia, Canada.  All rights reserved.  
+        <span style="display: block; margin-top: 0.6rem; color: #666;">📍 Vancouver, Fraser Valley, Okanagan, and throughout BC</span>
+    </footer>
+
+</body>
+</html>
